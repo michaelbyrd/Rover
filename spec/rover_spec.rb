@@ -1,0 +1,81 @@
+require 'rover'
+
+RSpec.describe Rover do
+  subject(:rover) { described_class.new }
+
+  describe '#position' do
+    it 'starts at [0, 0]' do
+      expect(rover.position).to eq([0, 0])
+    end
+  end
+
+  describe '#direction' do
+    it 'starts facing north' do
+      expect(rover.direction).to eq(:north)
+    end
+  end
+
+  describe '#move_forward' do
+    it 'increases y when facing north' do
+      rover.move_forward
+      expect(rover.position).to eq([0, 1])
+    end
+
+    it 'increases x when facing east' do
+      rover.turn_right
+      rover.move_forward
+      expect(rover.position).to eq([1, 0])
+    end
+
+    it 'decreases y when facing south' do
+      2.times { rover.turn_right }
+      rover.move_forward
+      expect(rover.position).to eq([0, -1])
+    end
+
+    it 'decreases x when facing west' do
+      rover.turn_left
+      rover.move_forward
+      expect(rover.position).to eq([-1, 0])
+    end
+  end
+
+  describe '#move_backward' do
+    it 'decreases y when facing north' do
+      rover.move_backward
+      expect(rover.position).to eq([0, -1])
+    end
+
+    it 'decreases x when facing east' do
+      rover.turn_right
+      rover.move_backward
+      expect(rover.position).to eq([-1, 0])
+    end
+  end
+
+  describe '#turn_right' do
+    it 'cycles north → east → south → west → north' do
+      rover.turn_right
+      expect(rover.direction).to eq(:east)
+      rover.turn_right
+      expect(rover.direction).to eq(:south)
+      rover.turn_right
+      expect(rover.direction).to eq(:west)
+      rover.turn_right
+      expect(rover.direction).to eq(:north)
+    end
+  end
+
+  describe '#turn_left' do
+    it 'cycles north → west → south → east → north' do
+      rover.turn_left
+      expect(rover.direction).to eq(:west)
+      rover.turn_left
+      expect(rover.direction).to eq(:south)
+      rover.turn_left
+      expect(rover.direction).to eq(:east)
+      rover.turn_left
+      expect(rover.direction).to eq(:north)
+    end
+  end
+end
