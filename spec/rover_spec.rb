@@ -96,4 +96,45 @@ RSpec.describe Rover do
       expect(rover.status).to eq('Position: (0, 0) | Facing: north')
     end
   end
+
+  describe '#move_forward' do
+    context 'with a blocking constraint' do
+      it 'does not move' do
+        constraint = double('constraint', passable?: false)
+        rover.move_forward(constraint)
+        expect(rover.position).to eq([0, 0])
+      end
+    end
+  end
+
+  describe '#move_backward' do
+    context 'with a blocking constraint' do
+      it 'does not move' do
+        constraint = double('constraint', passable?: false)
+        rover.move_backward(constraint)
+        expect(rover.position).to eq([0, 0])
+      end
+    end
+  end
+
+  describe '#glyph' do
+    it 'returns ^ when facing north' do
+      expect(rover.glyph).to eq('^')
+    end
+
+    it 'returns > when facing east' do
+      rover.turn_right
+      expect(rover.glyph).to eq('>')
+    end
+
+    it 'returns v when facing south' do
+      2.times { rover.turn_right }
+      expect(rover.glyph).to eq('v')
+    end
+
+    it 'returns < when facing west' do
+      rover.turn_left
+      expect(rover.glyph).to eq('<')
+    end
+  end
 end

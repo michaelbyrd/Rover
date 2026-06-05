@@ -1,10 +1,14 @@
+require 'navigation'
+require 'null_constraint'
+
 class Rover
-  DIRECTIONS = %i[north east south west].freeze
-  DELTAS = {
-    north: [ 0,  1],
-    east:  [ 1,  0],
-    south: [ 0, -1],
-    west:  [-1,  0]
+  include Navigation
+
+  GLYPHS = {
+    north: '^',
+    east:  '>',
+    south: 'v',
+    west:  '<'
   }.freeze
 
   attr_reader :direction
@@ -19,12 +23,14 @@ class Rover
     [x, y]
   end
 
-  def move_forward
-    move_by(+1)
+  def move_forward(constraint = NullConstraint.new)
+    nx, ny = project(+1)
+    move_by(+1) if constraint.passable?(nx, ny)
   end
 
-  def move_backward
-    move_by(-1)
+  def move_backward(constraint = NullConstraint.new)
+    nx, ny = project(-1)
+    move_by(-1) if constraint.passable?(nx, ny)
   end
 
   def turn_right
@@ -33,6 +39,10 @@ class Rover
 
   def turn_left
     @direction = rotate_by(-1)
+  end
+
+  def glyph
+    GLYPHS[direction]
   end
 
   def status
@@ -48,9 +58,12 @@ class Rover
     DIRECTIONS[(DIRECTIONS.index(direction) + steps) % DIRECTIONS.size]
   end
 
-  def move_by(factor)
+  def project(factor)
     dx, dy = DELTAS[direction]
-    @x = x + (dx * factor)
-    @y = y + (dy * factor)
+    [x + (dx * factor), y + (dy * factor)]
+  end
+
+  def move_by(factor)
+    @x, @y = project(factor)
   end
 end
