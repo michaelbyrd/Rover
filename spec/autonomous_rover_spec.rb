@@ -17,10 +17,11 @@ RSpec.describe AutonomousRover do
 
   describe '#attempt_random_move' do
     context 'when the constraint allows the move' do
-      it 'changes position to an adjacent cell' do
+      it 'moves to an adjacent cell' do
+        adjacent = [[5, 6], [6, 5], [5, 4], [4, 5]]
         constraint = double('constraint', passable?: true)
         rover.attempt_random_move(constraint)
-        expect(rover.position).not_to eq([5, 5])
+        expect(adjacent).to include(rover.position)
       end
     end
 
