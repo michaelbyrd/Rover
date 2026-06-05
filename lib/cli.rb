@@ -2,16 +2,16 @@ require 'io/console'
 
 class CLI
   COMMANDS = {
-    'w' => :move_forward,
-    's' => :move_backward,
-    'a' => :turn_left,
-    'd' => :turn_right
+    'w' => :move_player_forward,
+    's' => :move_player_backward,
+    'a' => :turn_player_left,
+    'd' => :turn_player_right
   }.freeze
 
-  def initialize(rover:, renderer:, input: $stdin)
-    @rover = rover
+  def initialize(world:, renderer:, input: $stdin)
+    @world    = world
     @renderer = renderer
-    @input = input
+    @input    = input
   end
 
   def run
@@ -21,12 +21,13 @@ class CLI
       break if key == 'q'
 
       dispatch(key)
+      world.tick
     end
   end
 
   private
 
-  attr_reader :rover, :renderer, :input
+  attr_reader :world, :renderer, :input
 
   def display
     system('clear')
@@ -35,7 +36,7 @@ class CLI
   end
 
   def status_line
-    rover.status
+    world.rover.status
   end
 
   def read_key
@@ -44,6 +45,6 @@ class CLI
 
   def dispatch(key)
     command = COMMANDS[key]
-    rover.public_send(command) if command
+    world.public_send(command) if command
   end
 end
