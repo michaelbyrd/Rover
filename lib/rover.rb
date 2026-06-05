@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 class Rover
   DIRECTIONS = %i[north east south west].freeze
   DELTAS = {

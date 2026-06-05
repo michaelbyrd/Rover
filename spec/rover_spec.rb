@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 require 'rover'
 
 RSpec.describe Rover do

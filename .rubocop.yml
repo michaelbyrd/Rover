@@ -23,3 +23,7 @@ Naming/MethodParameterName:
 # RSpec describe/context blocks routinely exceed 25 lines — not a useful metric here
 Metrics/BlockLength:
   Enabled: false
+
+# Noise with no practical benefit at this scale
+Style/FrozenStringLiteralComment:
+  Enabled: false
