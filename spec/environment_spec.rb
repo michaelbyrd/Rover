@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'environment'
 
 RSpec.describe Environment do

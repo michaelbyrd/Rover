@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'rover'
 require 'renderer'
 require 'cli'

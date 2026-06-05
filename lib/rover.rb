@@ -1,5 +1,7 @@
+# frozen_string_literal: true
+
 class Rover
-  DIRECTIONS = [:north, :east, :south, :west].freeze
+  DIRECTIONS = %i[north east south west].freeze
   DELTAS = {
     north: [ 0,  1],
     east:  [ 1,  0],
@@ -50,7 +52,7 @@ class Rover
 
   def move_by(factor)
     dx, dy = DELTAS[direction]
-    @x = x + dx * factor
-    @y = y + dy * factor
+    @x = x + (dx * factor)
+    @y = y + (dy * factor)
   end
 end

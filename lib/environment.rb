@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Environment
   DEFAULT_SIZE = 10
 

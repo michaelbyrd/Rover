@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'io/console'
 
 class CLI
@@ -19,6 +21,7 @@ class CLI
       display
       key = read_key
       break if key == 'q'
+
       dispatch(key)
     end
   end

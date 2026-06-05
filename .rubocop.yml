@@ -1,0 +1,25 @@
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+
+# Disabled to preserve intentional visual alignment in constants (e.g. DELTAS, GLYPHS)
+Layout/HashAlignment:
+  Enabled: false
+
+Layout/ExtraSpacing:
+  Enabled: false
+
+Layout/SpaceInsideArrayLiteralBrackets:
+  Enabled: false
+
+# POODR-style classes are self-documenting via naming; no class-level doc comments
+Style/Documentation:
+  Enabled: false
+
+# Single-letter params are correct for coordinate methods (x, y)
+Naming/MethodParameterName:
+  Enabled: false
+
+# RSpec describe/context blocks routinely exceed 25 lines — not a useful metric here
+Metrics/BlockLength:
+  Enabled: false
