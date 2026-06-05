@@ -1,4 +1,4 @@
-require 'navigation'
+require_relative 'navigation'
 
 class AutonomousRover
   include Navigation

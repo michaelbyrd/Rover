@@ -1,5 +1,5 @@
-require 'navigation'
-require 'null_constraint'
+require_relative 'navigation'
+require_relative 'null_constraint'
 
 class Rover
   include Navigation
