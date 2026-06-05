@@ -1,13 +1,43 @@
 #!/usr/bin/env ruby
 
+require_relative '../lib/navigation'
+require_relative '../lib/null_constraint'
 require_relative '../lib/rover'
+require_relative '../lib/autonomous_rover'
+require_relative '../lib/obstacle'
 require_relative '../lib/environment'
+require_relative '../lib/world'
 require_relative '../lib/renderer'
 require_relative '../lib/cli'
 
-rover       = Rover.new
+ROVER_COUNT    = 2
+OBSTACLE_COUNT = 1
+
 environment = Environment.new
-renderer    = Renderer.new(rover: rover, environment: environment)
-cli         = CLI.new(rover: rover, renderer: renderer)
+rover       = Rover.new
+
+taken = [rover.position]
+
+autonomous_rovers = ROVER_COUNT.times.map do
+  pos = loop do
+    candidate = [rand(environment.size), rand(environment.size)]
+    break candidate unless taken.include?(candidate)
+  end
+  taken << pos
+  AutonomousRover.new(x: pos[0], y: pos[1])
+end
+
+obstacles = OBSTACLE_COUNT.times.map do
+  pos = loop do
+    candidate = [rand(environment.size), rand(environment.size)]
+    break candidate unless taken.include?(candidate)
+  end
+  taken << pos
+  Obstacle.new(x: pos[0], y: pos[1])
+end
+
+world    = World.new(rover: rover, environment: environment, autonomous_rovers: autonomous_rovers, obstacles: obstacles)
+renderer = Renderer.new(world: world)
+cli      = CLI.new(world: world, renderer: renderer)
 
 cli.run
