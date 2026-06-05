@@ -51,6 +51,18 @@ RSpec.describe Rover do
       rover.move_backward
       expect(rover.position).to eq([-1, 0])
     end
+
+    it 'increases y when facing south' do
+      2.times { rover.turn_right }
+      rover.move_backward
+      expect(rover.position).to eq([0, 1])
+    end
+
+    it 'increases x when facing west' do
+      rover.turn_left
+      rover.move_backward
+      expect(rover.position).to eq([1, 0])
+    end
   end
 
   describe '#turn_right' do
