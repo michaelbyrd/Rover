@@ -19,9 +19,9 @@ class CLI
   def run
     loop do
       display
-      input = read_key
-      break if input == 'q'
-      dispatch(input)
+      key = read_key
+      break if key == 'q'
+      dispatch(key)
     end
   end
 
