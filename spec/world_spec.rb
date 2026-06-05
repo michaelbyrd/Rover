@@ -99,6 +99,19 @@ RSpec.describe World do
     end
   end
 
+  describe '#status' do
+    it 'delegates to rover status' do
+      allow(rover).to receive(:status).and_return('Position: (0, 0) | Facing: north')
+      expect(world.status).to eq('Position: (0, 0) | Facing: north')
+    end
+  end
+
+  describe '#size' do
+    it 'delegates to environment size' do
+      expect(world.size).to eq(10)
+    end
+  end
+
   describe '#tick' do
     it 'tells each autonomous rover to attempt a random move with world as constraint' do
       expect(auto_rover).to receive(:attempt_random_move).with(world)

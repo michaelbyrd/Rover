@@ -10,15 +10,15 @@ require_relative '../lib/world'
 require_relative '../lib/renderer'
 require_relative '../lib/cli'
 
-ROVER_COUNT    = 2
-OBSTACLE_COUNT = 1
+rover_count    = 2
+obstacle_count = 1
 
 environment = Environment.new
 rover       = Rover.new
 
 taken = [rover.position]
 
-autonomous_rovers = ROVER_COUNT.times.map do
+autonomous_rovers = rover_count.times.map do
   pos = loop do
     candidate = [rand(environment.size), rand(environment.size)]
     break candidate unless taken.include?(candidate)
@@ -27,7 +27,7 @@ autonomous_rovers = ROVER_COUNT.times.map do
   AutonomousRover.new(x: pos[0], y: pos[1])
 end
 
-obstacles = OBSTACLE_COUNT.times.map do
+obstacles = obstacle_count.times.map do
   pos = loop do
     candidate = [rand(environment.size), rand(environment.size)]
     break candidate unless taken.include?(candidate)

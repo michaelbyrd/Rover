@@ -1,6 +1,4 @@
 class World
-  attr_reader :rover, :environment
-
   def initialize(rover:, environment:, autonomous_rovers:, obstacles:)
     @rover             = rover
     @environment       = environment
@@ -36,9 +34,17 @@ class World
     all_entities.find { |e| e.position == [x, y] }
   end
 
+  def status
+    rover.status
+  end
+
+  def size
+    environment.size
+  end
+
   private
 
-  attr_reader :autonomous_rovers, :obstacles
+  attr_reader :rover, :environment, :autonomous_rovers, :obstacles
 
   def in_bounds?(x, y)
     x >= 0 && x < environment.size && y >= 0 && y < environment.size

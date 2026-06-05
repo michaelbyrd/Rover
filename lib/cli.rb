@@ -36,7 +36,7 @@ class CLI
   end
 
   def status_line
-    world.rover.status
+    world.status
   end
 
   def read_key
