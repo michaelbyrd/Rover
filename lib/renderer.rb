@@ -15,7 +15,7 @@ class Renderer
 
   def render
     grid = build_rows.join("\n")
-    in_bounds? ? grid : grid + "\n[rover off-grid at (#{rover.position[0]}, #{rover.position[1]})]"
+    in_bounds? ? grid : grid + off_grid_notice
   end
 
   private
@@ -33,11 +33,17 @@ class Renderer
   end
 
   def rover_at?(x, y)
-    rover.position == [x, y]
+    rx, ry = rover.position
+    rx == x && ry == y
   end
 
   def in_bounds?
     rx, ry = rover.position
     rx >= 0 && rx < environment.size && ry >= 0 && ry < environment.size
+  end
+
+  def off_grid_notice
+    x, y = rover.position
+    "\n[rover off-grid at (#{x}, #{y})]"
   end
 end
