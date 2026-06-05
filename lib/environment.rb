@@ -1,5 +1,5 @@
 class Environment
-  DEFAULT_SIZE = 10
+  DEFAULT_SIZE = 20
 
   attr_reader :size
 
