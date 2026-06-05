@@ -8,8 +8,6 @@ class CLI
     'd' => :turn_right
   }.freeze
 
-  attr_reader :rover, :renderer
-
   def initialize(rover:, renderer:, input: $stdin)
     @rover = rover
     @renderer = renderer
@@ -27,7 +25,7 @@ class CLI
 
   private
 
-  attr_reader :input
+  attr_reader :rover, :renderer, :input
 
   def display
     system('clear')

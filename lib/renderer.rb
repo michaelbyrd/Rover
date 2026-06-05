@@ -6,8 +6,6 @@ class Renderer
     west:  '<'
   }.freeze
 
-  attr_reader :rover, :environment
-
   def initialize(rover:, environment:)
     @rover = rover
     @environment = environment
@@ -19,6 +17,8 @@ class Renderer
   end
 
   private
+
+  attr_reader :rover, :environment
 
   def build_rows
     (0...environment.size).map { |i| build_row(environment.size - 1 - i) }
