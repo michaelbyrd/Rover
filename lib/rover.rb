@@ -20,24 +20,32 @@ class Rover
   end
 
   def move_forward
-    @x = x + DELTAS[direction][0]
-    @y = y + DELTAS[direction][1]
+    move_by(+1)
   end
 
   def move_backward
-    @x = x - DELTAS[direction][0]
-    @y = y - DELTAS[direction][1]
+    move_by(-1)
   end
 
   def turn_right
-    @direction = DIRECTIONS[(DIRECTIONS.index(direction) + 1) % DIRECTIONS.size]
+    @direction = rotate_by(+1)
   end
 
   def turn_left
-    @direction = DIRECTIONS[(DIRECTIONS.index(direction) - 1) % DIRECTIONS.size]
+    @direction = rotate_by(-1)
   end
 
   private
 
   attr_reader :x, :y
+
+  def rotate_by(steps)
+    DIRECTIONS[(DIRECTIONS.index(direction) + steps) % DIRECTIONS.size]
+  end
+
+  def move_by(factor)
+    dx, dy = DELTAS[direction]
+    @x = x + dx * factor
+    @y = y + dy * factor
+  end
 end
