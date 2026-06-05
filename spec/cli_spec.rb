@@ -5,7 +5,8 @@ require 'cli'
 RSpec.describe CLI do
   let(:rover)    { instance_double(Rover) }
   let(:renderer) { instance_double(Renderer) }
-  subject(:cli)  { described_class.new(rover: rover, renderer: renderer) }
+  let(:input)    { instance_double(IO) }
+  subject(:cli)  { described_class.new(rover: rover, renderer: renderer, input: input) }
 
   describe 'key dispatch' do
     it 'sends move_forward to rover when w is pressed' do
@@ -34,6 +35,13 @@ RSpec.describe CLI do
       expect(rover).not_to receive(:turn_left)
       expect(rover).not_to receive(:turn_right)
       cli.send(:dispatch, 'x')
+    end
+  end
+
+  describe '#read_key' do
+    it 'reads a single keypress from the injected input' do
+      allow(input).to receive(:getch).and_return('w')
+      expect(cli.send(:read_key)).to eq('w')
     end
   end
 end

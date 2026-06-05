@@ -90,4 +90,10 @@ RSpec.describe Rover do
       expect(rover.direction).to eq(:north)
     end
   end
+
+  describe '#status' do
+    it 'returns a formatted position and direction string' do
+      expect(rover.status).to eq('Position: (0, 0) | Facing: north')
+    end
+  end
 end

@@ -35,6 +35,11 @@ class Rover
     @direction = rotate_by(-1)
   end
 
+  def status
+    x, y = position
+    "Position: (#{x}, #{y}) | Facing: #{direction}"
+  end
+
   private
 
   attr_reader :x, :y

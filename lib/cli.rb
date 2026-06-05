@@ -10,9 +10,10 @@ class CLI
 
   attr_reader :rover, :renderer
 
-  def initialize(rover:, renderer:)
+  def initialize(rover:, renderer:, input: $stdin)
     @rover = rover
     @renderer = renderer
+    @input = input
   end
 
   def run
@@ -26,6 +27,8 @@ class CLI
 
   private
 
+  attr_reader :input
+
   def display
     system('clear')
     puts renderer.render
@@ -33,12 +36,11 @@ class CLI
   end
 
   def status_line
-    x, y = rover.position
-    "Position: (#{x}, #{y}) | Facing: #{rover.direction}"
+    rover.status
   end
 
   def read_key
-    $stdin.getch
+    input.getch
   end
 
   def dispatch(key)
