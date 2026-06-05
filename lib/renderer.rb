@@ -1,49 +1,28 @@
 class Renderer
-  GLYPHS = {
-    north: '^',
-    east:  '>',
-    south: 'v',
-    west:  '<'
-  }.freeze
-
-  def initialize(rover:, environment:)
-    @rover = rover
-    @environment = environment
+  def initialize(world:)
+    @world = world
   end
 
   def render
-    grid = build_rows.join("\n")
-    in_bounds? ? grid : grid + off_grid_notice
+    build_rows.join("\n")
   end
 
   private
 
-  attr_reader :rover, :environment
+  attr_reader :world
 
   def build_rows
-    (0...environment.size).map { |i| build_row(environment.size - 1 - i) }
+    size = world.environment.size
+    (0...size).map { |i| build_row(size - 1 - i) }
   end
 
   def build_row(y)
-    (0...environment.size).map { |x| cell_at(x, y) }.join(' ')
+    size = world.environment.size
+    (0...size).map { |x| cell_at(x, y) }.join(' ')
   end
 
   def cell_at(x, y)
-    rover_at?(x, y) ? GLYPHS[rover.direction] : '·'
-  end
-
-  def rover_at?(x, y)
-    rx, ry = rover.position
-    rx == x && ry == y
-  end
-
-  def in_bounds?
-    rx, ry = rover.position
-    rx >= 0 && rx < environment.size && ry >= 0 && ry < environment.size
-  end
-
-  def off_grid_notice
-    x, y = rover.position
-    "\n[rover off-grid at (#{x}, #{y})]"
+    entity = world.entity_at(x, y)
+    entity ? entity.glyph : '·'
   end
 end

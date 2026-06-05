@@ -1,11 +1,17 @@
 require 'rover'
+require 'autonomous_rover'
+require 'obstacle'
 require 'environment'
+require 'world'
 require 'renderer'
 
 RSpec.describe Renderer do
   let(:rover)       { Rover.new }
   let(:environment) { Environment.new(size: 3) }
-  subject(:renderer) { described_class.new(rover: rover, environment: environment) }
+  let(:world) do
+    World.new(rover: rover, environment: environment, autonomous_rovers: [], obstacles: [])
+  end
+  subject(:renderer) { described_class.new(world: world) }
 
   describe '#render' do
     context 'when rover is at (0, 0) facing north' do
@@ -50,15 +56,29 @@ RSpec.describe Renderer do
       end
     end
 
-    context 'when rover has walked off the grid' do
-      it 'renders all dots and an off-grid notice' do
-        rover.move_backward  # (0, -1)
-        output = renderer.render
-        rows = output.lines.map(&:strip)
-        expect(rows[0]).to eq('· · ·')
-        expect(rows[1]).to eq('· · ·')
-        expect(rows[2]).to eq('· · ·')
-        expect(output).to include('[rover off-grid at (0, -1)]')
+    context 'when an autonomous rover is on the grid' do
+      it 'renders o at the autonomous rover position' do
+        world_with_ar = World.new(
+          rover:             rover,
+          environment:       environment,
+          autonomous_rovers: [AutonomousRover.new(x: 2, y: 2)],
+          obstacles:         []
+        )
+        rows = described_class.new(world: world_with_ar).render.lines.map(&:strip)
+        expect(rows[0]).to eq('· · o')
+      end
+    end
+
+    context 'when an obstacle is on the grid' do
+      it 'renders # at the obstacle position' do
+        world_with_obs = World.new(
+          rover:             rover,
+          environment:       environment,
+          autonomous_rovers: [],
+          obstacles:         [Obstacle.new(x: 1, y: 1)]
+        )
+        rows = described_class.new(world: world_with_obs).render.lines.map(&:strip)
+        expect(rows[1]).to eq('· # ·')
       end
     end
   end
