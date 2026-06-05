@@ -103,6 +103,7 @@ RSpec.describe Rover do
         constraint = double('constraint', passable?: false)
         rover.move_forward(constraint)
         expect(rover.position).to eq([0, 0])
+        expect(constraint).to have_received(:passable?).with(0, 1)
       end
     end
   end
@@ -113,6 +114,7 @@ RSpec.describe Rover do
         constraint = double('constraint', passable?: false)
         rover.move_backward(constraint)
         expect(rover.position).to eq([0, 0])
+        expect(constraint).to have_received(:passable?).with(0, -1)
       end
     end
   end
