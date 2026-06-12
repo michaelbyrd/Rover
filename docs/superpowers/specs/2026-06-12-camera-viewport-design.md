@@ -9,9 +9,13 @@ The current renderer draws the full 20×20 world grid every frame. The rover is 
 ## Decisions
 
 - **World:** bounded, 200×200. Bounded is structurally simpler and keeps `World#passable?` intact. Migration to infinite later is low-cost: remove the bounds check and change entity placement strategy. The viewport/camera code is identical either way.
-- **Viewport size:** 19 columns × 13 rows.
-- **Edge behavior:** camera clamps independently on each axis. Viewport window may extend outside world bounds; those cells render blank.
-- **Empty space:** out-of-world cells render as blank (no glyph, no dot).
+- **Viewport size:** 19 columns × 13 rows. Dimensions are Camera constructor defaults, not Environment config — viewport is a display concern, not a world property.
+- **Edge behavior:** camera clamps independently on each axis. Viewport window may extend outside world bounds; those cells render blank. The rover drifts off-center when near an edge.
+- **Blank cells:** out-of-world cells return `' '` directly in `Renderer#cell_at` — no `Palette.render_blank` method needed (YAGNI).
+- **PlayerRover start position:** `(100, 100)` — center of the world so the viewport fills completely on launch.
+- **Entity count:** 15 autonomous rovers, 30 obstacles — enough texture to encounter things regularly without cluttering the viewport.
+- **`camera.x_range` / `camera.y_range`:** computed fresh on every call (no memoization). Camera holds a live rover reference; arithmetic cost is negligible.
+- **Renderer specs:** use a real `Camera` (pure value object, zero side effects) — don't stub it with `instance_double`.
 
 ## Architecture
 
