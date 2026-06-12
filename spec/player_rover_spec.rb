@@ -1,6 +1,6 @@
-require 'rover'
+require 'player_rover'
 
-RSpec.describe Rover do
+RSpec.describe PlayerRover do
   subject(:rover) { described_class.new }
 
   describe '#position' do

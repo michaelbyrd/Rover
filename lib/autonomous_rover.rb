@@ -1,13 +1,6 @@
-require_relative 'navigation'
+require_relative 'rover'
 
-class AutonomousRover
-  include Navigation
-
-  def initialize(x:, y:)
-    @x = x
-    @y = y
-  end
-
+class AutonomousRover < Rover
   def attempt_random_move(constraint)
     direction = DIRECTIONS.sample
     dx, dy = DELTAS[direction]
@@ -16,20 +9,7 @@ class AutonomousRover
     move_to(nx, ny) if constraint.passable?(nx, ny)
   end
 
-  def position
-    [x, y]
-  end
-
   def glyph
     'o'
-  end
-
-  private
-
-  attr_reader :x, :y
-
-  def move_to(nx, ny)
-    @x = nx
-    @y = ny
   end
 end

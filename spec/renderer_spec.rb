@@ -1,4 +1,4 @@
-require 'rover'
+require 'player_rover'
 require 'autonomous_rover'
 require 'obstacle'
 require 'environment'
@@ -6,7 +6,7 @@ require 'world'
 require 'renderer'
 
 RSpec.describe Renderer do
-  let(:rover)       { Rover.new }
+  let(:rover)       { PlayerRover.new }
   let(:environment) { Environment.new(size: 3) }
   let(:world) do
     World.new(rover: rover, environment: environment, autonomous_rovers: [], obstacles: [])

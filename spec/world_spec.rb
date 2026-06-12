@@ -1,11 +1,11 @@
-require 'rover'
+require 'player_rover'
 require 'autonomous_rover'
 require 'obstacle'
 require 'environment'
 require 'world'
 
 RSpec.describe World do
-  let(:rover)       { instance_double(Rover,          position: [0, 0]) }
+  let(:rover)       { instance_double(PlayerRover,    position: [0, 0]) }
   let(:environment) { instance_double(Environment,    size: 10) }
   let(:auto_rover)  { instance_double(AutonomousRover, position: [5, 5]) }
   let(:obstacle)    { instance_double(Obstacle,        position: [3, 3]) }
