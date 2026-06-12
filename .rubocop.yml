@@ -27,3 +27,11 @@ Metrics/BlockLength:
 # Noise with no practical benefit at this scale
 Style/FrozenStringLiteralComment:
   Enabled: false
+
+# Event loop methods legitimately exceed line limits
+Metrics/MethodLength:
+  Max: 20
+
+# IO.select used intentionally for portable timeout behavior across Ruby versions
+Lint/IncompatibleIoSelectWithFiberScheduler:
+  Enabled: false

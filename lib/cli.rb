@@ -2,6 +2,8 @@ require 'io/console'
 require 'tty-cursor'
 
 class CLI
+  TICK_INTERVAL = 0.5
+
   COMMANDS = {
     'w' => :move_player_forward,
     's' => :move_player_backward,
@@ -18,13 +20,20 @@ class CLI
 
   def run
     system('clear')
+    last_tick = Time.now
     loop do
       display
-      key = read_key
-      break if key == 'q'
+      timeout = [TICK_INTERVAL - (Time.now - last_tick), 0].max
+      ready = wait_for_input(timeout)
+      if ready
+        key = read_key
+        break if key == 'q'
 
-      dispatch(key)
-      world.tick
+        dispatch(key)
+      else
+        world.tick
+        last_tick = Time.now
+      end
     end
   end
 
@@ -44,6 +53,10 @@ class CLI
 
   def status_line
     world.status
+  end
+
+  def wait_for_input(timeout)
+    IO.select([input], nil, nil, timeout)
   end
 
   def read_key
