@@ -20,6 +20,14 @@ class CLI
 
   def run
     system('clear')
+    input.raw { game_loop }
+  end
+
+  private
+
+  attr_reader :world, :renderer, :input, :lines_printed
+
+  def game_loop
     last_tick = Time.now
     loop do
       display
@@ -36,10 +44,6 @@ class CLI
       end
     end
   end
-
-  private
-
-  attr_reader :world, :renderer, :input, :lines_printed
 
   def display
     output = [renderer.render, status_line].join("\n")

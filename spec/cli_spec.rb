@@ -68,6 +68,7 @@ RSpec.describe CLI do
     before do
       allow(cli).to receive(:display)
       allow(cli).to receive(:system)
+      allow(input).to receive(:raw).and_yield
     end
 
     let(:input_ready) { [[input], [], []] }
