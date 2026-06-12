@@ -34,7 +34,10 @@ class CLI
 
   def display
     output = [renderer.render, status_line].join("\n")
-    print TTY::Cursor.up(lines_printed) if lines_printed
+    if lines_printed
+      print TTY::Cursor.up(lines_printed)
+      print "\e[J"
+    end
     puts output
     @lines_printed = output.lines.count + 1
   end
