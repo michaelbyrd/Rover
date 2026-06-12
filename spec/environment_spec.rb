@@ -2,8 +2,8 @@ require 'environment'
 
 RSpec.describe Environment do
   describe '#size' do
-    it 'defaults to 20' do
-      expect(described_class.new.size).to eq(20)
+    it 'defaults to 200' do
+      expect(described_class.new.size).to eq(200)
     end
 
     it 'accepts a custom size' do

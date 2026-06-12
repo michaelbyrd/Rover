@@ -5,14 +5,15 @@ require_relative '../lib/autonomous_rover'
 require_relative '../lib/obstacle'
 require_relative '../lib/environment'
 require_relative '../lib/world'
+require_relative '../lib/camera'
 require_relative '../lib/renderer'
 require_relative '../lib/cli'
 
-rover_count    = 2
-obstacle_count = 1
+rover_count    = 15
+obstacle_count = 30
 
 environment = Environment.new
-rover       = PlayerRover.new
+rover       = PlayerRover.new(x: 100, y: 100)
 
 taken = [rover.position]
 
@@ -35,7 +36,8 @@ obstacles = obstacle_count.times.map do
 end
 
 world    = World.new(rover: rover, environment: environment, autonomous_rovers: autonomous_rovers, obstacles: obstacles)
-renderer = Renderer.new(world: world)
+camera   = Camera.new(rover: rover, world_size: environment.size)
+renderer = Renderer.new(world: world, camera: camera)
 cli      = CLI.new(world: world, renderer: renderer)
 
 cli.run
