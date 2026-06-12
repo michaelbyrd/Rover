@@ -7,6 +7,11 @@ RSpec.describe PlayerRover do
     it 'starts at [0, 0]' do
       expect(rover.position).to eq([0, 0])
     end
+
+    it 'starts at the given position when x and y are provided' do
+      rover = described_class.new(x: 5, y: 7)
+      expect(rover.position).to eq([5, 7])
+    end
   end
 
   describe '#direction' do

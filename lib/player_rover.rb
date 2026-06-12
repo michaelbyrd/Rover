@@ -15,7 +15,7 @@ class PlayerRover < Rover
 
   attr_reader :direction
 
-  def initialize
+  def initialize(x: 0, y: 0)
     super
     @direction = :north
   end
