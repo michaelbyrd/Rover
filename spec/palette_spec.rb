@@ -10,8 +10,8 @@ RSpec.describe Palette do
   end
 
   describe '.render_empty' do
-    it 'returns the empty cell glyph' do
-      expect(Palette.render_empty).to eq('·')
+    it 'returns a blank space' do
+      expect(Palette.render_empty).to eq(' ')
     end
   end
 

@@ -28,30 +28,30 @@ RSpec.describe Renderer do
     context 'rover at (5, 5) facing north' do
       it 'renders ▲ at the center of the viewport' do
         rows = content_rows(renderer.render)
-        expect(rows[0]).to eq('· · · · · · · · ·')   # y=6
-        expect(rows[1]).to eq('· · · · ▲ · · · ·')   # y=5 — rover at center column
-        expect(rows[2]).to eq('· · · · · · · · ·')   # y=4
+        expect(rows[0]).to eq('')    # y=6, empty
+        expect(rows[1]).to eq('▲')  # y=5 — rover at center column
+        expect(rows[2]).to eq('')    # y=4, empty
       end
     end
 
     context 'when rover faces east' do
       it 'shows ▶ at the rover cell' do
         rover.turn_right
-        expect(content_rows(renderer.render)[1]).to eq('· · · · ▶ · · · ·')
+        expect(content_rows(renderer.render)[1]).to eq('▶')
       end
     end
 
     context 'when rover faces south' do
       it 'shows ▼ at the rover cell' do
         2.times { rover.turn_right }
-        expect(content_rows(renderer.render)[1]).to eq('· · · · ▼ · · · ·')
+        expect(content_rows(renderer.render)[1]).to eq('▼')
       end
     end
 
     context 'when rover faces west' do
       it 'shows ◀ at the rover cell' do
         rover.turn_left
-        expect(content_rows(renderer.render)[1]).to eq('· · · · ◀ · · · ·')
+        expect(content_rows(renderer.render)[1]).to eq('◀')
       end
     end
 
@@ -64,7 +64,7 @@ RSpec.describe Renderer do
           obstacles:         []
         )
         rows = content_rows(described_class.new(world: world_with_ar, camera: camera).render)
-        expect(rows[1]).to eq('· · · · ▲ ● · · ·')
+        expect(rows[1]).to eq('▲ ●')
       end
     end
 
@@ -77,7 +77,7 @@ RSpec.describe Renderer do
           obstacles:         [Obstacle.new(x: 5, y: 6)]
         )
         rows = content_rows(described_class.new(world: world_with_obs, camera: camera).render)
-        expect(rows[0]).to eq('· · · · ▪ · · · ·')
+        expect(rows[0]).to eq('▪')
       end
     end
 
@@ -86,7 +86,7 @@ RSpec.describe Renderer do
       let(:edge_camera) { Camera.new(rover: edge_rover, world_size: 20, viewport_width: 9, viewport_height: 3) }
       let(:edge_world)  { World.new(rover: edge_rover, environment: environment, autonomous_rovers: [], obstacles: []) }
 
-      it 'renders blank (not dots) for the fully out-of-world row' do
+      it 'renders blank for the fully out-of-world row' do
         rows = content_rows(described_class.new(world: edge_world, camera: edge_camera).render)
         # x_range=-4..4, y_range=-1..1 — row at y=-1 is entirely out of world
         expect(rows[2]).to eq('')

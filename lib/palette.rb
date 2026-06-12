@@ -16,7 +16,7 @@ module Palette
   end
 
   def render_empty
-    '·'.colorize(COLORS[:empty])
+    ' '
   end
 
   def colorize_border(str)
