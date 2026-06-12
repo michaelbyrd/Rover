@@ -31,7 +31,7 @@ class Renderer
   end
 
   def border_top
-    inner = (viewport_width * 2) - 1
+    inner = (viewport_width * 2)
     title = '══ ROVER CONTROL '
     padding = '═' * [0, inner - title.length + 1].max
     Palette.colorize_border("╔#{title}#{padding}╗")
@@ -46,6 +46,6 @@ class Renderer
   end
 
   def viewport_width
-    camera.x_range.count
+    camera.viewport_width
   end
 end

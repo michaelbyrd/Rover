@@ -22,7 +22,9 @@ class Camera
     x.between?(0, world_size - 1) && y.between?(0, world_size - 1)
   end
 
+  attr_reader :viewport_width
+
   private
 
-  attr_reader :rover, :world_size, :viewport_width, :viewport_height
+  attr_reader :rover, :world_size, :viewport_height
 end
