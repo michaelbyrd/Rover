@@ -22,18 +22,37 @@ RSpec.describe AutonomousRover do
   end
 
   describe '#attempt_random_move' do
-    context 'when the constraint allows the move' do
+    let(:constraint) { double('constraint', passable?: true) }
+
+    context 'when the action is move forward' do
+      before { allow(rover).to receive(:next_action).and_return(:move_forward) }
+
       it 'moves to an adjacent cell' do
         adjacent = [[5, 6], [6, 5], [5, 4], [4, 5]]
-        constraint = double('constraint', passable?: true)
         rover.attempt_random_move(constraint)
         expect(adjacent).to include(rover.position)
       end
+
+      it 'does not change position when the constraint blocks the move' do
+        blocked = double('constraint', passable?: false)
+        rover.attempt_random_move(blocked)
+        expect(rover.position).to eq([5, 5])
+      end
     end
 
-    context 'when the constraint blocks the move' do
+    context 'when the action is turn left' do
+      before { allow(rover).to receive(:next_action).and_return(:turn_left) }
+
       it 'does not change position' do
-        constraint = double('constraint', passable?: false)
+        rover.attempt_random_move(constraint)
+        expect(rover.position).to eq([5, 5])
+      end
+    end
+
+    context 'when the action is turn right' do
+      before { allow(rover).to receive(:next_action).and_return(:turn_right) }
+
+      it 'does not change position' do
         rover.attempt_random_move(constraint)
         expect(rover.position).to eq([5, 5])
       end
