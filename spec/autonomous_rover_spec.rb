@@ -10,8 +10,14 @@ RSpec.describe AutonomousRover do
   end
 
   describe '#glyph' do
-    it 'returns o' do
-      expect(rover.glyph).to eq('o')
+    it 'returns ●' do
+      expect(rover.glyph).to eq('●')
+    end
+  end
+
+  describe '#color_key' do
+    it 'returns :auto' do
+      expect(rover.color_key).to eq(:auto)
     end
   end
 

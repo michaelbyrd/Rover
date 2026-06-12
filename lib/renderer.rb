@@ -1,3 +1,5 @@
+require_relative 'palette'
+
 class Renderer
   def initialize(world:)
     @world = world
@@ -5,7 +7,8 @@ class Renderer
 
   def render
     size = world.size
-    build_rows(size).join("\n")
+    rows = build_rows(size)
+    ([border_top(size)] + rows.map { |r| wrap_row(r) } + [border_bottom(size)]).join("\n")
   end
 
   private
@@ -22,6 +25,21 @@ class Renderer
 
   def cell_at(x, y)
     entity = world.entity_at(x, y)
-    entity ? entity.glyph : '·'
+    entity ? Palette.render(entity) : Palette.render_empty
+  end
+
+  def border_top(size)
+    inner = (size * 2) - 1
+    title = '══ ROVER CONTROL '
+    padding = '═' * [0, inner - title.length + 1].max
+    Palette.colorize_border("╔#{title}#{padding}╗")
+  end
+
+  def border_bottom(size)
+    Palette.colorize_border("╚#{'═' * ((size * 2) + 1)}╝")
+  end
+
+  def wrap_row(row_str)
+    "#{Palette.colorize_border('║')} #{row_str} #{Palette.colorize_border('║')}"
   end
 end

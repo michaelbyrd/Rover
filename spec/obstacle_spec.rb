@@ -10,8 +10,14 @@ RSpec.describe Obstacle do
   end
 
   describe '#glyph' do
-    it 'returns #' do
-      expect(obstacle.glyph).to eq('#')
+    it 'returns ▪' do
+      expect(obstacle.glyph).to eq('▪')
+    end
+  end
+
+  describe '#color_key' do
+    it 'returns :obstacle' do
+      expect(obstacle.color_key).to eq(:obstacle)
     end
   end
 end

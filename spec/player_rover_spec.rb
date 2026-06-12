@@ -120,23 +120,29 @@ RSpec.describe PlayerRover do
   end
 
   describe '#glyph' do
-    it 'returns ^ when facing north' do
-      expect(rover.glyph).to eq('^')
+    it 'returns ▲ when facing north' do
+      expect(rover.glyph).to eq('▲')
     end
 
-    it 'returns > when facing east' do
+    it 'returns ▶ when facing east' do
       rover.turn_right
-      expect(rover.glyph).to eq('>')
+      expect(rover.glyph).to eq('▶')
     end
 
-    it 'returns v when facing south' do
+    it 'returns ▼ when facing south' do
       2.times { rover.turn_right }
-      expect(rover.glyph).to eq('v')
+      expect(rover.glyph).to eq('▼')
     end
 
-    it 'returns < when facing west' do
+    it 'returns ◀ when facing west' do
       rover.turn_left
-      expect(rover.glyph).to eq('<')
+      expect(rover.glyph).to eq('◀')
+    end
+  end
+
+  describe '#color_key' do
+    it 'returns :player' do
+      expect(rover.color_key).to eq(:player)
     end
   end
 end

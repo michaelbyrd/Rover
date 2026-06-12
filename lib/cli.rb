@@ -1,4 +1,5 @@
 require 'io/console'
+require 'tty-cursor'
 
 class CLI
   COMMANDS = {
@@ -9,12 +10,14 @@ class CLI
   }.freeze
 
   def initialize(world:, renderer:, input: $stdin)
-    @world    = world
-    @renderer = renderer
-    @input    = input
+    @world         = world
+    @renderer      = renderer
+    @input         = input
+    @lines_printed = nil
   end
 
   def run
+    system('clear')
     loop do
       display
       key = read_key
@@ -27,12 +30,13 @@ class CLI
 
   private
 
-  attr_reader :world, :renderer, :input
+  attr_reader :world, :renderer, :input, :lines_printed
 
   def display
-    system('clear')
-    puts renderer.render
-    puts status_line
+    output = [renderer.render, status_line].join("\n")
+    print TTY::Cursor.up(lines_printed) if lines_printed
+    puts output
+    @lines_printed = output.lines.count + 1
   end
 
   def status_line

@@ -1,13 +1,17 @@
 require_relative 'rover'
 require_relative 'null_constraint'
+require_relative 'renderable'
 
 class PlayerRover < Rover
+  include Renderable
+
   GLYPHS = {
-    north: '^',
-    east:  '>',
-    south: 'v',
-    west:  '<'
+    north: '▲',
+    east:  '▶',
+    south: '▼',
+    west:  '◀'
   }.freeze
+  COLOR_KEY = :player
 
   attr_reader :direction
 
