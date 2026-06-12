@@ -48,10 +48,11 @@ class CLI
   def display
     output = [renderer.render, status_line].join("\n")
     if lines_printed
+      print "\r"
       print TTY::Cursor.up(lines_printed)
       print "\e[J"
     end
-    puts output
+    print "#{output.gsub("\n", "\r\n")}\r\n"
     @lines_printed = output.lines.count + 1
   end
 
