@@ -70,21 +70,18 @@ RSpec.describe CLI do
       allow(cli).to receive(:system)
     end
 
-    it 'calls world.tick after a recognized keypress' do
-      allow(input).to receive(:getch).and_return('w', 'q')
-      allow(world).to receive(:move_player_forward)
+    let(:input_ready) { [[input], [], []] }
+
+    it 'calls world.tick when wait_for_input times out' do
+      allow(cli).to receive(:wait_for_input).and_return(nil, input_ready)
+      allow(cli).to receive(:read_key).and_return('q')
       expect(world).to receive(:tick).once
       cli.run
     end
 
-    it 'calls world.tick after an unrecognized keypress' do
-      allow(input).to receive(:getch).and_return('z', 'q')
-      expect(world).to receive(:tick).once
-      cli.run
-    end
-
-    it 'does not call world.tick when q is pressed' do
-      allow(input).to receive(:getch).and_return('q')
+    it 'does not call world.tick when a key is pressed' do
+      allow(cli).to receive(:wait_for_input).and_return(input_ready)
+      allow(cli).to receive(:read_key).and_return('q')
       expect(world).not_to receive(:tick)
       cli.run
     end
